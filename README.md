@@ -59,36 +59,6 @@ Standard-PIN lokal:
 admin
 ```
 
-Sicherer lokal per Environment Variable:
-
-```bash
-export ADMIN_PIN="mein-geheimes-passwort"
-streamlit run app.py
-```
-
-Windows PowerShell:
-
-```powershell
-$env:ADMIN_PIN="mein-geheimes-passwort"
-python -m streamlit run app.py
-```
-
-## Streamlit Cloud Secrets
-
-Für Streamlit Community Cloud setzen Sie die PIN nicht im Code, sondern als Secret:
-
-```toml
-ADMIN_PIN = "mein-geheimes-passwort"
-```
-
-Diese Datei darf lokal niemals ins GitHub-Repository committed werden:
-
-```text
-.streamlit/secrets.toml
-```
-
-Die `.gitignore` verhindert das bereits.
-
 ## Studierendenansicht
 
 ```text
@@ -97,17 +67,6 @@ http://localhost:8501/?view=play&session=korrelation
 
 In der Adminansicht wird ein QR-Code erzeugt.
 
-## Ablauf im Seminar
-
-1. Adminansicht öffnen.
-2. Session-ID wählen, z. B. `korrelation`.
-3. QR-Code zeigen.
-4. Runde öffnen.
-5. Studierende geben ihren Guess ab.
-6. Runde schließen.
-7. Lösung zeigen.
-8. Nächste Runde öffnen.
-9. Nach Runde 7: Quiz beenden und Leaderboard zeigen.
 
 ## Punkteformel
 
@@ -130,29 +89,5 @@ zu:
 SCORING_DENOMINATOR = 1.0
 ```
 
-## Eigene Plot-Runden anpassen
-
-Die Zieltypen stehen in `round_metadata()` in `app.py`.
-
-Dort können Sie Korrelationen oder Plot-Typen verändern. Die tatsächlichen wahren Werte werden aus den generierten Daten berechnet:
-
-```python
-true_r = float(np.corrcoef(x, y)[0, 1])
-```
-
-Die Regressionslinie wird in `draw_scatter()` berechnet und nur bei `reveal=True` angezeigt:
-
-```python
-slope, intercept = np.polyfit(plot["x"], plot["y"], deg=1)
-```
-
-## Deployment auf Streamlit Community Cloud
-
-1. Neues GitHub-Repository anlegen.
-2. `app.py`, `requirements.txt`, `README.md`, `.gitignore` und `.streamlit/config.toml` hochladen.
-3. In Streamlit Community Cloud das Repository verbinden.
-4. Als Main file `app.py` wählen.
-5. In den App-Secrets `ADMIN_PIN` setzen.
-6. Deploy starten.
 
 Hinweis: Die SQLite-Datei ist für eine Live-Sitzung praktisch. Für langfristige Speicherung über App-Neustarts hinweg sollten Sie eine externe Datenbank nutzen.
